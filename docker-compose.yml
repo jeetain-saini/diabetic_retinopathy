@@ -1,0 +1,54 @@
+name: retinaiq
+
+services:
+  api:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://retinaiq:retinaiq@db:5432/retinaiq
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: retinaiq
+      POSTGRES_PASSWORD: retinaiq
+      POSTGRES_DB: retinaiq
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retinaiq"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  # Phase 4 frontend (Next.js) — uncomment when implemented.
+  # web:
+  #   build: ./frontend
+  #   ports: ["3000:3000"]
+  #   depends_on: [api]
+
+  # Phase 7 edge — TLS termination, gzip, rate-limit, reverse proxy.
+  # nginx:
+  #   image: nginx:1.27-alpine
+  #   volumes: ["./deploy/nginx.conf:/etc/nginx/nginx.conf:ro"]
+  #   ports: ["80:80", "443:443"]
+  #   depends_on: [api, web]
+
+volumes:
+  pgdata:

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>DR Severity Classifier</title>
+<style>
+  body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+  #preview { max-width: 100%; margin-top: 12px; border-radius: 8px; }
+  #result { margin-top: 16px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+  .label { font-weight: bold; }
+</style>
+</head>
+<body>
+  <h2>Diabetic Retinopathy Severity Classifier</h2>
+  <p>Upload a retina (fundus) image. Classification is performed by Gemini via a LangGraph pipeline.</p>
+  <input type="file" id="fileInput" accept="image/*" />
+  <button id="submitBtn">Classify</button>
+  <img id="preview" />
+  <div id="result" hidden></div>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const preview = document.getElementById('preview');
+const resultBox = document.getElementById('result');
+
+fileInput.addEventListener('change', () => {
+  const file = fileInput.files[0];
+  if (file) preview.src = URL.createObjectURL(file);
+});
+
+document.getElementById('submitBtn').addEventListener('click', async () => {
+  const file = fileInput.files[0];
+  if (!file) { alert('Choose an image first.'); return; }
+
+  resultBox.hidden = false;
+  resultBox.textContent = 'Classifying...';
+
+  const formData = new FormData();
+  formData.append('file', file);
+
+  try {
+    const res = await fetch('/classify', { method: 'POST', body: formData });
+    if (!res.ok) throw new Error((await res.json()).detail || res.statusText);
+    const data = await res.json();
+    resultBox.innerHTML = `
+      <div><span class="label">Class:</span> ${data.class_name} (label ${data.label})</div>
+      <div><span class="label">Confidence:</span> ${(data.confidence * 100).toFixed(1)}%</div>
+      <div><span class="label">Findings:</span> ${data.findings.join(', ') || 'none'}</div>
+      <div><span class="label">Explanation:</span> ${data.explanation}</div>
+      <div><span class="label">Referral recommended:</span> ${data.referral_recommended ? 'Yes' : 'No'}</div>
+    `;
+  } catch (err) {
+    resultBox.textContent = 'Error: ' + err.message;
+  }
+});
+</script>
+</body>
+</html>

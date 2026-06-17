@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  RetinaIQ design language — clinical, restrained, dense.
+  Inspired by Epic, Philips Healthcare, Linear, Stripe. Flat surfaces, hairline
+  borders, a single confident medical blue. No decorative gradients.
+*/
+:root {
+  --radius: 0.5rem;
+
+  --background: hsl(210 20% 99%);
+  --foreground: hsl(222 38% 14%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(222 38% 14%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(222 38% 14%);
+  --primary: hsl(214 84% 48%);          /* clinical blue */
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(214 28% 96%);
+  --secondary-foreground: hsl(222 38% 18%);
+  --muted: hsl(214 24% 96%);
+  --muted-foreground: hsl(218 14% 44%);
+  --accent: hsl(214 60% 95%);
+  --accent-foreground: hsl(214 84% 36%);
+  --destructive: hsl(0 72% 47%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(216 18% 90%);
+  --input: hsl(216 18% 88%);
+  --ring: hsl(214 84% 48%);
+  --sidebar: hsl(214 24% 98%);
+  --sidebar-foreground: hsl(222 38% 14%);
+
+  /* DR / clinical status scale (functional, not decorative) */
+  --sev-0: hsl(160 72% 36%);
+  --sev-1: hsl(96 58% 38%);
+  --sev-2: hsl(38 90% 44%);
+  --sev-3: hsl(24 88% 48%);
+  --sev-4: hsl(0 74% 50%);
+}
+
+.dark {
+  --background: hsl(222 32% 9%);
+  --foreground: hsl(214 26% 92%);
+  --card: hsl(222 28% 12%);
+  --card-foreground: hsl(214 26% 92%);
+  --popover: hsl(222 28% 12%);
+  --popover-foreground: hsl(214 26% 92%);
+  --primary: hsl(213 90% 60%);
+  --primary-foreground: hsl(222 40% 10%);
+  --secondary: hsl(217 26% 18%);
+  --secondary-foreground: hsl(214 26% 92%);
+  --muted: hsl(217 24% 17%);
+  --muted-foreground: hsl(216 14% 60%);
+  --accent: hsl(214 50% 22%);
+  --accent-foreground: hsl(213 90% 80%);
+  --destructive: hsl(0 70% 55%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(217 22% 20%);
+  --input: hsl(217 22% 24%);
+  --ring: hsl(213 90% 60%);
+  --sidebar: hsl(222 30% 10%);
+  --sidebar-foreground: hsl(214 26% 92%);
+
+  --sev-0: hsl(160 60% 45%);
+  --sev-1: hsl(96 50% 50%);
+  --sev-2: hsl(38 88% 55%);
+  --sev-3: hsl(24 86% 58%);
+  --sev-4: hsl(0 74% 62%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sev-0: var(--sev-0);
+  --color-sev-1: var(--sev-1);
+  --color-sev-2: var(--sev-2);
+  --color-sev-3: var(--sev-3);
+  --color-sev-4: var(--sev-4);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv05" 1, "ss01" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restrained, hairline scrollbars */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+/* cmdk command palette */
+[cmdk-root] { font-size: 14px; }
+[cmdk-item] { cursor: pointer; }
+[cmdk-item][data-selected="true"] { background: var(--accent); color: var(--accent-foreground); }
+[cmdk-group-heading] {
+  padding: 6px 8px; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-foreground);
+}
